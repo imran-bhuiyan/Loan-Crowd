@@ -1,0 +1,167 @@
+/* Base CSS - Common styles and navbar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navbar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.navbar-left, .navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navwrap {
+    background: #000;
+}
+
+/* Common Button Styles */
+.btn {
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background: #333;
+}
+
+.btn-secondary {
+    background: #e9edf5;
+    color: #111;
+}
+
+.btn-secondary:hover {
+    background: #d1d7e0;
+}
+
+/* Form Styles */
+.field {
+    margin: 12px 0;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e1e5ee;
+    border-radius: 6px;
+    background: #f9fafc;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* Error Styles */
+.error {
+    background: #ffe8e8;
+    color: #8b0000;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+/* Container Styles */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    display: flex;
+}
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.row .field {
+    flex: 1;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        margin: 15px;
+    }
+    
+    .navbar {
+        flex-direction: column;
+        padding: 10px;
+    }
+    
+    .navbar a {
+        margin: 5px;
+    }
+    
+    .row {
+        flex-direction: column;
+    }
+}

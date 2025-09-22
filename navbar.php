@@ -6,35 +6,6 @@ if (session_status() == PHP_SESSION_NONE) {
 }
 ?>
 
-<style>
-/* Simple black-and-white navbar */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 30px;
-    background-color: #000; /* black */
-    color: #fff; /* white text */
-    font-family: Arial, sans-serif;
-}
-
-.navbar a {
-    color: #fff;
-    text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
-}
-
-.navbar a:hover {
-    text-decoration: underline;
-}
-
-.navbar-left, .navbar-right {
-    display: flex;
-    align-items: center;
-}
-</style>
-
 <nav class="navbar">
     <div class="navbar-left">
         <a href="index.php" style="font-size: 24px;">LoanCrowd</a>

@@ -43,22 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <style>
-        body{margin:0;font-family:Arial, sans-serif;background:#f2f4f8;color:#111}
-        .container{max-width:1100px;margin:30px auto;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08);display:flex}
-        .left{flex:1;min-height:520px;background:url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1470&auto=format&fit=crop') center/cover no-repeat}
-        .right{flex:1;padding:30px 40px}
-        h1{margin-top:10px}
-        .field{margin:12px 0}
-        .field label{display:block;margin-bottom:6px;color:#444}
-        .field input{width:100%;padding:12px;border:1px solid #e1e5ee;border-radius:6px;background:#f9fafc}
-        .row{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px}
-        .remember{display:flex;align-items:center;gap:8px;font-size:14px;color:#555}
-        .btn{width:100%;padding:12px 16px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:bold;cursor:pointer}
-        .error{background:#ffe8e8;color:#8b0000;padding:10px 12px;border-radius:6px;margin:10px 0}
-        .navwrap{background:#000}
-        .secondary{margin-top:10px;display:block;text-align:center;background:#e9edf5;color:#111;padding:10px;border-radius:6px;text-decoration:none}
-    </style>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
 </head>
 <body>
     <div class="navwrap">
