@@ -1,9 +1,9 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.2
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Sep 21, 2025 at 08:00 PM
+-- Host: 127.0.0.1
+-- Generation Time: Sep 23, 2025 at 06:38 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -38,6 +38,38 @@ CREATE TABLE `campaigns` (
   `status` enum('active','completed','failed') DEFAULT 'active',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `campaigns`
+--
+
+INSERT INTO `campaigns` (`campaign_id`, `admin_id`, `title`, `description`, `goal_amount`, `raised_amount`, `deadline`, `status`, `created_at`) VALUES
+(1, 1, 'New campaign', 'new purpose', 500000.00, 0.00, '2025-09-26', 'active', '2025-09-22 19:20:42'),
+(2, 1, 'New campaign', 'new purpose', 500000.00, 0.00, '2025-09-26', 'active', '2025-09-22 19:24:08'),
+(3, 1, 'New campaign', 'new purposeaassas', 500000.00, 0.00, '2025-09-26', 'active', '2025-09-22 19:25:19');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `contact_us`
+--
+
+CREATE TABLE `contact_us` (
+  `message_id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `subject` varchar(255) NOT NULL,
+  `message` text NOT NULL,
+  `status` enum('pending','done') DEFAULT 'pending',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `contact_us`
+--
+
+INSERT INTO `contact_us` (`message_id`, `name`, `email`, `subject`, `message`, `status`, `created_at`) VALUES
+(1, 'newman', 'newman@gmail.com', 'asdfadfas', 'sdfsdfsdf', '', '2025-09-22 23:10:20');
 
 -- --------------------------------------------------------
 
@@ -155,6 +187,14 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`user_id`, `name`, `email`, `password`, `google_id`, `role`, `rating`, `created_at`) VALUES
+(1, 'Md. Abdullah Al Imran', 'imranbhuiyan46726@gmail.com', '$2y$10$4fEyfMQjTNqcntJj0XkV6.q39Wx8NE9BPibc8MSxnnoIM.GzlDfFu', NULL, 'admin', 0.00, '2025-09-22 12:33:50'),
+(2, 'Md. Abdullah Al Imrans', 'imranbhuiyan467267@gmail.com', '$2y$10$jdVtxjwe2Ezj/HXlnmDryOc.63T4lrI1rQpULxsjXp9cYzPRtqGHa', NULL, 'user', 0.00, '2025-09-22 12:58:44');
+
+--
 -- Indexes for dumped tables
 --
 
@@ -164,6 +204,14 @@ CREATE TABLE `users` (
 ALTER TABLE `campaigns`
   ADD PRIMARY KEY (`campaign_id`),
   ADD KEY `admin_id` (`admin_id`);
+
+--
+-- Indexes for table `contact_us`
+--
+ALTER TABLE `contact_us`
+  ADD PRIMARY KEY (`message_id`),
+  ADD KEY `status` (`status`),
+  ADD KEY `created_at` (`created_at`);
 
 --
 -- Indexes for table `contributions`
@@ -230,7 +278,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `campaigns`
 --
 ALTER TABLE `campaigns`
-  MODIFY `campaign_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `campaign_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `contact_us`
+--
+ALTER TABLE `contact_us`
+  MODIFY `message_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `contributions`
@@ -272,7 +326,7 @@ ALTER TABLE `ratings`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables

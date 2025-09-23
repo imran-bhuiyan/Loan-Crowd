@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <main class="content">
             <div class="panel">
                 <div class="campaign-header">
-                    <h2>+ Create New Campaign</h2>
+                    <h2>Create New Campaign</h2>
                     <p>Set up a new fundraising campaign</p>
                 </div>
 
@@ -103,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
                     <button type="submit" class="create-btn">
-                        <span class="btn-icon">+</span>
+                        <!-- <span class="btn-icon">+</span> -->
                         Create Campaign
                     </button>
                 </form>

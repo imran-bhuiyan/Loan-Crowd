@@ -16,11 +16,13 @@ if (session_status() == PHP_SESSION_NONE) {
                 <a href="admin_dashboard.php">Admin</a>
             <?php endif; ?>
             <a href="dashboard.php">Dashboard</a>
+            <a href="contact.php">Contact</a>
             <a href="profile.php">Profile</a>
             <a href="logout.php">Logout</a>
         <?php else: ?>
             <a href="login.php">Login</a>
             <a href="register.php">Signup</a>
+            <a href="contact.php">Contact</a>
         <?php endif; ?>
     </div>
 </nav>
