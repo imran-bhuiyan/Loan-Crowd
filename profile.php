@@ -75,12 +75,85 @@ $total_reviews = $rating_data['total_reviews'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Settings - LoanCrowd</title>
+    <title>Profile Settings - CrediFlow</title>
     <link rel="stylesheet" href="profile.css">
+    <style>
+        * { margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: whitesmoke; color: #333; }
+
+        .page-title-fixed {
+            position: fixed;
+            top: 0;
+            left: 250px;
+            right: 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            z-index: 200;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            padding-top: 90px; /* space for fixed header */
+            min-height: 100vh;
+        }
+
+        .profile-container { max-width: 1000px; margin: 0 auto; }
+        .profile-header { margin-bottom: 20px; }
+        .profile-title h1 { font-size: 22px; margin-bottom: 6px; }
+        .profile-title p { color: #666; font-size: 14px; }
+
+        .profile-content { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+        .profile-sidebar { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+        .form-container { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+
+        .user-avatar {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: #333; color: #fff; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 24px; margin-bottom: 12px;
+        }
+        .user-info h3 { margin: 0 0 6px 0; }
+        .user-since { color: #777; font-size: 12px; margin-bottom: 10px; }
+        .user-rating { display: flex; align-items: center; gap: 10px; }
+        .rating-score { font-weight: bold; }
+        .stars .star { color: #f1c40f; }
+        .stars .empty { color: #ddd; }
+
+        .profile-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+        .profile-tabs .tab-btn { text-decoration: none; color: #333; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; background: #fff; font-size: 14px; }
+        .profile-tabs .tab-btn.active { background: #333; color: #fff; border-color: #333; }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: bold; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        .btn-update { background: #333; color: #fff; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-update:hover { background: #000; }
+
+        .alert { padding: 10px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+        .alert-success { background: #e8f5e8; color: #2e7d32; border: 1px solid #c3e6cb; }
+        .alert-danger { background: #ffebee; color: #c62828; border: 1px solid #f5c6cb; }
+
+        @media (max-width: 768px) {
+            .page-title-fixed { left: 0; }
+            .main-content { margin-left: 0; padding: 20px; padding-top: 90px; }
+            .profile-content { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
     <?php include 'sidebar.php'; ?>
-    
+
+    <div class="page-title-fixed">
+        <i class="fa-solid fa-user" style="color:#3498db; margin-right:8px;"></i>
+        Profile Settings
+    </div>
+
     <div class="main-content">
         <div class="profile-container">
             <div class="profile-header">

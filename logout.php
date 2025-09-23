@@ -1,16 +1,17 @@
 <?php
-session_start();
-$_SESSION = [];
-if (ini_get('session.use_cookies')) {
-    $params = session_get_cookie_params();
-    setcookie(session_name(), '', time() - 42000,
-        $params['path'], $params['domain'],
-        $params['secure'], $params['httponly']
-    );
+// Start session if needed
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
+
+// Unset all session variables
+$_SESSION = [];
+
+// Destroy the session
+session_unset();
 session_destroy();
-header('Location: login.php');
-exit;
+
+// Redirect to home page
+header('Location: index.php');
+exit();
 ?>
-
-

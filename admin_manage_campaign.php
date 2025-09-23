@@ -1,10 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? 'user') !== 'admin') {
-    header('Location: login.php');
-    exit;
-}
-
+$require_admin = true;
+include 'session.php';
 include 'db.php';
 
 // Handle delete action
@@ -59,19 +55,67 @@ foreach ($campaigns as &$campaign) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Campaign - Admin</title>
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/admin.css">
     <style>
-        .manage-header {
-            text-align: center;
-            margin-bottom: 30px;
+        /* Base CSS - Common styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        
-        .manage-header h2 {
-            color: #27ae60;
-            font-size: 2.2em;
-            margin-bottom: 10px;
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
         }
+
+        /* Admin Dashboard Layout */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #6f8391;
+            color: #111;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            background: #f2f4f8;
+            padding: 24px;
+            padding-top: 90px;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.08);
+            padding: 20px;
+        }
+
+        /* Fixed Page Title */
+        .page-title-fixed {
+            position: fixed;
+            top: 0;
+            left: 250px;
+            right: 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            z-index: 200;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Manage Campaign Styles */
         
         .campaigns-table {
             width: 100%;
@@ -224,6 +268,15 @@ foreach ($campaigns as &$campaign) {
         
         /* Responsive table */
         @media (max-width: 768px) {
+            .content {
+                padding: 16px;
+                padding-top: 90px;
+            }
+            
+            .page-title-fixed {
+                left: 0;
+            }
+            
             .campaigns-table {
                 font-size: 14px;
             }
@@ -250,11 +303,12 @@ foreach ($campaigns as &$campaign) {
         <?php include 'admin_sidebar.php'; ?>
 
         <main class="content">
+            <div class="page-title-fixed">
+                <i class="fa-solid fa-cogs" style="color:#3498db; margin-right:8px;"></i>
+                Manage Campaign
+            </div>
+            
             <div class="panel">
-                <div class="manage-header">
-                    <h2>Manage Campaign</h2>
-                    <p>View and manage all campaigns</p>
-                </div>
 
                 <?php if (empty($campaigns)): ?>
                     <div class="no-campaigns">

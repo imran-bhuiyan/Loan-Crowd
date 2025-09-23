@@ -1,10 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? 'user') !== 'admin') {
-    header('Location: login.php');
-    exit;
-}
-
+$require_admin = true;
+include 'session.php';
 include 'db.php';
 
 $errors = [];
@@ -71,19 +67,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Profile</title>
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/admin.css">
     <style>
-        .profile-header {
-            text-align: center;
-            margin-bottom: 30px;
+        /* Base CSS - Common styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        
-        .profile-header h2 {
-            color: #000;
-            font-size: 2.2em;
-            margin-bottom: 10px;
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
         }
+
+        /* Admin Dashboard Layout */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #6f8391;
+            color: #111;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            background: #f2f4f8;
+            padding: 24px;
+            padding-top: 90px;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.08);
+            padding: 20px;
+        }
+
+        /* Fixed Page Title */
+        .page-title-fixed {
+            position: fixed;
+            top: 0;
+            left: 250px;
+            right: 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            z-index: 200;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Profile Styles */
         
         .profile-form {
             max-width: 400px;
@@ -178,13 +222,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         /* Responsive Design */
         @media (max-width: 768px) {
+            .content {
+                padding: 16px;
+                padding-top: 90px;
+            }
+            
+            .page-title-fixed {
+                left: 0;
+            }
+            
             .profile-form {
                 max-width: 100%;
                 padding: 0 10px;
-            }
-            
-            .profile-header h2 {
-                font-size: 1.8em;
             }
             
             .form-group input {
@@ -204,11 +253,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php include 'admin_sidebar.php'; ?>
 
         <main class="content">
+            <div class="page-title-fixed">
+                <i class="fa-solid fa-user-cog" style="color:#3498db; margin-right:8px;"></i>
+                Manage Profile
+            </div>
+            
             <div class="panel">
-                <div class="profile-header">
-                    <h2>Manage Profile</h2>
-                    <p>Update your account information</p>
-                </div>
 
                 <?php if ($success): ?>
                     <div class="success-message">
@@ -251,7 +301,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </main>
     </div>
 
-    <script src="assets/js/main.js"></script>
     <script>
         // Form validation
         document.addEventListener('DOMContentLoaded', function() {
